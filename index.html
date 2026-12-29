@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09080b">
+  <meta name="description" content="Hospitality and guest-services profile for Yitayew Tekelaregay.">
+  <title>Yitayew Tekelaregay | Hospitality & Guest Services</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f6f3f8;
+      --muted: #bcb2c4;
+      --paper: #09080b;
+      --white: #f5f2f7;
+      --green: #792bb6;
+      --gold: #c99df0;
+      --line: #3a333e;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar { padding: 22px 0; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-size: 1.05rem; font-weight: 800; letter-spacing: .04em; text-decoration: none; }
+    .brand span { color: var(--green); }
+    nav { display: flex; gap: 25px; color: var(--muted); font-size: .92rem; }
+    nav a { text-decoration: none; }
+    nav a:hover { color: var(--green); }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: clamp(36px, 7vw, 90px);
+      padding: 50px 0 82px;
+    }
+    .eyebrow { color: var(--green); font-size: .76rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    h1 { max-width: 650px; margin: 13px 0 10px; font-size: clamp(3rem, 7vw, 5.7rem); letter-spacing: -.065em; line-height: .99; }
+    .role { margin: 20px 0 13px; color: var(--green); font-size: clamp(1.05rem, 2vw, 1.3rem); font-weight: 650; }
+    .intro { max-width: 560px; color: var(--muted); font-size: 1.05rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border: 1px solid var(--green); border-radius: 6px; background: var(--green); color: var(--white); font-weight: 700; text-decoration: none; }
+    .button.secondary { background: transparent; color: var(--green); }
+    .button:hover { filter: brightness(1.08); }
+    .portrait-frame { position: relative; justify-self: end; width: min(100%, 390px); }
+    .portrait-frame::before { position: absolute; inset: 20px -16px -16px 20px; border: 1px solid var(--gold); border-radius: 8px; content: ""; }
+    .portrait { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 8px; object-fit: cover; object-position: center 34%; box-shadow: 0 20px 60px #172b2724; }
+    .section { padding: 76px 0; }
+    .section.white { background: var(--white); }
+    .section-head { max-width: 670px; margin-bottom: 34px; }
+    .section h2 { margin: 8px 0 10px; font-size: clamp(2rem, 4vw, 2.7rem); letter-spacing: -.04em; line-height: 1.15; }
+    .section-head p, .muted { color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 55px; align-items: start; }
+    .about-copy p { color: var(--muted); }
+    .quick-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fact { padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+    .fact strong { display: block; margin-bottom: 4px; font-size: .82rem; letter-spacing: .03em; }
+    .fact span { color: var(--muted); font-size: .9rem; }
+    .experience-card { display: grid; grid-template-columns: 200px 1fr; gap: 25px; padding: 28px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+    .experience-date { color: var(--green); font-size: .84rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .experience-card h3, .credential h3 { margin: 0 0 5px; font-size: 1.2rem; }
+    .experience-card p { margin: 6px 0; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 17px; }
+    .chip { padding: 6px 11px; border-radius: 999px; background: #edf2ec; color: var(--green); font-size: .82rem; font-weight: 650; }
+    .service-tab { border: 1px solid transparent; cursor: pointer; font: inherit; }
+    .service-tab[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: var(--white); }
+    .service-detail { margin-top: 22px; padding: 22px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); }
+    .service-detail h4 { margin: 0 0 6px; font-size: 1.05rem; }
+    .service-detail > p { margin: 0; color: var(--muted); }
+    .food-gallery { margin-top: 22px; }
+    .food-gallery h4 { margin-bottom: 3px; }
+    .food-gallery-note { margin: 0 0 15px !important; font-size: .83rem; }
+    .food-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .food-card { overflow: hidden; margin: 0; border-radius: 8px; background: var(--white); }
+    .food-card a { display: block; }
+    .food-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .food-card figcaption { padding: 9px 11px; font-size: .85rem; font-weight: 700; }
+    .food-toggle { margin-top: 14px; border: 1px solid var(--green); cursor: pointer; font: inherit; }
+    [hidden] { display: none !important; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card { padding: 22px; border: 1px solid var(--line); border-radius: 9px; background: var(--white); }
+    .skill-card h3 { margin: 0 0 8px; font-size: 1.02rem; }
+    .skill-card p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .credential-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .credential { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+    .credential img { display: block; width: 100%; height: 250px; padding: 12px; background: #f1f0e9; object-fit: contain; }
+    .credential-copy { padding: 20px; }
+    .credential-copy p { margin: 6px 0 0; color: var(--muted); font-size: .92rem; }
+    .credential-copy a { display: inline-block; margin-top: 12px; color: var(--green); font-size: .9rem; font-weight: 700; }
+    .education-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .education-card { padding: 24px; border-left: 3px solid var(--gold); background: var(--paper); }
+    .education-card h3 { margin: 0 0 4px; }
+    .education-card p { margin: 0; color: var(--muted); }
+    .contact { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 34px; border-radius: 12px; background: var(--ink); color: var(--white); }
+    .contact h2 { margin: 0 0 6px; font-size: clamp(1.7rem, 3vw, 2.3rem); }
+    .contact p { margin: 0; color: #d1d9d2; }
+    .contact .button { flex: 0 0 auto; border-color: var(--gold); background: var(--gold); color: var(--ink); }
+    footer { padding: 28px 0; color: var(--muted); font-size: .85rem; text-align: center; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, 560px); }
+      nav { gap: 14px; font-size: .82rem; }
+      .hero { grid-template-columns: 1fr; padding: 34px 0 62px; }
+      .portrait-frame { justify-self: center; width: min(80%, 350px); }
+      .about-grid, .skills-grid { grid-template-columns: 1fr; gap: 18px; }
+      .experience-card { grid-template-columns: 1fr; gap: 9px; padding: 22px; }
+      .contact { align-items: flex-start; flex-direction: column; padding: 27px; }
+    }
+    @media (max-width: 500px) {
+      .topbar { padding: 17px 0; }
+      nav a:nth-child(2), nav a:nth-child(3) { display: none; }
+      .quick-facts, .credential-grid, .education-row { grid-template-columns: 1fr; }
+      .section { padding: 58px 0; }
+      .credential img { height: 220px; }
+    }
+    @media print {
+      body { background: white; font-size: 10pt; }
+      .wrap { width: 100%; }
+      .topbar, .actions, nav, .credential-copy a, footer { display: none !important; }
+      .hero { grid-template-columns: 1.4fr .6fr; gap: 25px; padding: 12px 0 28px; }
+      .portrait-frame { width: 180px; }
+      .portrait-frame::before { display: none; }
+      .portrait { box-shadow: none; }
+      .section { padding: 25px 0; }
+      .section.white { background: white; }
+      .skill-card, .credential, .experience-card { break-inside: avoid; }
+      .credential img { height: 160px; }
+      .contact { padding: 18px; print-color-adjust: exact; }
+    }
+
+    body { background: #09080b; color: var(--ink); }
+    .topbar { color: var(--ink); }
+    .brand span { color: #ae52ef; }
+    nav { color: #e5dfe9; }
+    nav a:hover { color: #c88af5; }
+    .hero {
+      margin: 12px auto 35px;
+      padding: clamp(28px, 5vw, 58px);
+      border-radius: 28px;
+      background: transparent;
+      color: var(--ink);
+      box-shadow: none;
+    }
+    .hero .eyebrow { color: #c88af5; }
+    .hero h1 { color: var(--ink); }
+    .hero .role { color: #c88af5; }
+    .hero .intro { color: var(--muted); }
+    .hero .button { border-color: #792bb6; background: #792bb6; }
+    .hero .button.secondary { background: transparent; color: #792bb6; }
+    .portrait-frame { width: min(100%, 390px); }
+    .portrait-frame::before { inset: 18px -15px -15px 18px; border: 0; border-radius: 20px; background: linear-gradient(145deg, #b350f0, #51246f); }
+    .portrait-window { position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid #66457a; border-radius: 18px; background: #17131a; box-shadow: 0 20px 50px #0008; }
+    .portrait { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; object-position: center 34%; transform: scale(1); }
+    .section { padding: 62px 0; }
+    .section.white { background: transparent; }
+    .section-head p { color: var(--muted); }
+    .about-grid {
+      grid-template-columns: 1fr .8fr;
+      grid-template-rows: auto auto;
+      gap: 22px 35px;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: transparent;
+    }
+    .about-copy { grid-column: 1; grid-row: 1; }
+    .about-copy p { color: var(--muted); }
+    .about-photo { grid-column: 2; grid-row: 1 / span 2; min-height: 100%; overflow: hidden; margin: 0; }
+    .about-main-frame { height: 100%; min-height: 330px; overflow: hidden; border: 1px solid #66457a; border-radius: 17px; box-shadow: 0 14px 34px #0007; }
+    .about-main-frame img { display: block; width: 100%; height: 100%; max-height: 480px; object-fit: cover; object-position: center 60%; transform: scale(1.2); transform-origin: center 15%; }
+    .quick-facts { grid-column: 1; grid-row: 2; }
+    .fact { border-color: var(--line); background: transparent; }
+    .fact strong { color: var(--ink); }
+    .fact span { color: var(--muted); }
+    .experience-card {
+      grid-template-columns: 135px minmax(0, 1fr) 180px;
+      align-items: center;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: transparent;
+      color: var(--ink);
+      box-shadow: none;
+    }
+    .work-photo { width: 174px; height: 174px; overflow: hidden; justify-self: center; border: 1px solid #66457a; border-radius: 50%; box-shadow: 0 14px 34px #0007; }
+    .work-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+    .experience-date { color: #8125b9; }
+    .experience-card p { color: var(--muted); }
+    .chip { border-color: var(--line); background: transparent; color: var(--muted); }
+    .service-tab[aria-pressed="true"] { border-color: #792bb6; background: #792bb6; color: white; }
+    .service-detail { border-color: var(--line); background: transparent; }
+    .service-detail h4 { color: var(--ink); }
+    .service-detail > p { color: var(--muted); }
+    .food-card { overflow: hidden; border: 1px solid #4b3a55; border-radius: 14px; background: transparent; box-shadow: 0 10px 24px #0006; transition: transform .2s ease, border-color .2s ease; }
+    .skill-card, .credential {
+      border-color: var(--line);
+      background: transparent;
+      color: var(--ink);
+    }
+    .skill-card p, .credential-copy p { color: var(--muted); }
+    .credential img { background: #09080b; }
+    .education-card { border-left-color: #a340dc; background: transparent; color: var(--ink); }
+    .education-card p { color: var(--muted); }
+    .contact { border: 1px solid var(--line); background: transparent; color: var(--ink); }
+    .contact p { color: var(--muted); }
+    .contact .eyebrow { color: #c88af5; }
+    .contact .button { border-color: #792bb6; background: #792bb6; color: #fff; }
+    footer { color: #aaa0b1; }
+    @media (hover: hover) {
+      .work-photo:hover { border-color: #c88af5; }
+      .food-card:hover { transform: translateY(-3px); border-color: #c88af5; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .food-card { transition: none; }
+    }
+
+    @media (max-width: 900px) {
+      .experience-card { grid-template-columns: 110px minmax(0, 1fr) 145px; gap: 18px; }
+      .work-photo { width: 140px; height: 140px; }
+    }
+    @media (max-width: 760px) {
+      .hero { padding: 28px; }
+      .about-grid { grid-template-columns: 1fr; padding: 24px; }
+      .about-copy, .about-photo, .quick-facts { grid-column: 1; grid-row: auto; }
+      .about-photo { height: 280px; min-height: 0; }
+      .about-main-frame { min-height: 0; }
+      .about-main-frame img { max-height: none; }
+      .experience-card { grid-template-columns: 1fr; gap: 12px; }
+      .work-photo { width: 170px; height: 170px; }
+    }
+    @media print {
+      :root { color-scheme: light; }
+      body { background: white; color: #211726; }
+      .hero, .experience-card, .skill-card, .credential, .education-card { box-shadow: none; }
+      .about-grid { background: white; color: #211726; }
+      .about-copy p, .fact span { color: #555; }
+      .fact { background: white; border-color: #ddd; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#home">YITAYEW TEKELAREGAY<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About Me</a>
+        <a href="#experience">Experience</a>
+        <a href="#credentials">Certificates</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">Hospitality · Guest service · Kitchen support</div>
+        <h1>Yitayew Tekelaregay</h1>
+        <p class="role">A dependable hospitality professional</p>
+        <p class="intro">Experienced in food and beverage service, housekeeping, laundry, and kitchen support. Known for a respectful manner, reliability, and a willingness to help the team.</p>
+        <div class="actions">
+          <a class="button" href="tel:0921926296">Call 092 192 6296</a>
+          <a class="button secondary" href="#experience">View CV</a>
+          <button class="button secondary" type="button" onclick="window.print()">Print / Save as PDF</button>
+        </div>
+      </div>
+      <div class="portrait-frame">
+        <div class="portrait-window">
+          <img class="portrait" src="assets/yitayew-portrait.jpg" alt="Original profile portrait of Yitayew Tekelaregay">
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="about">
+      <div class="wrap about-grid">
+        <div class="about-copy">
+          <div class="eyebrow">About Me</div>
+          <h2>Warm service, careful work.</h2>
+          <p>I have experience supporting hotel operations across guest service, food and beverage, housekeeping, laundry, and kitchen duties. My reference describes me as respectful, well-mannered, and willing to help colleagues and students.</p>
+          <p>I bring a positive attitude, good interpersonal skills, and the ability to work independently or as part of a team.</p>
+        </div>
+        <div class="about-photo" aria-label="Portrait of Yitayew Tekelaregay">
+          <div class="about-main-frame">
+            <img src="assets/yitayew-portrait-2.jpg" alt="Yitayew Tekelaregay in a light blue shirt">
+          </div>
+        </div>
+        <div class="quick-facts">
+          <div class="fact"><strong>Based in</strong><span>Addis Ababa, Ethiopia</span></div>
+          <div class="fact"><strong>Languages</strong><span>Amharic (excellent), English (basic)</span></div>
+          <div class="fact"><strong>Phone</strong><span>092 192 6296</span></div>
+          <div class="fact"><strong>Computer</strong><span>Basic Microsoft skills</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Curriculum vitae</div>
+          <h2>Experience</h2>
+          <p>Hospitality experience and responsibilities described in the supplied CV.</p>
+        </div>
+        <article class="experience-card">
+          <div class="experience-date">Hotel experience</div>
+          <div>
+            <h3>Ghion Hotel · Addis Ababa, Ethiopia</h3>
+            <p><strong>Food &amp; Beverage Service · Housekeeping · Laundry · Kitchen support</strong></p>
+            <p>I have worked across hotel service and operations, including food and beverage service, housekeeping, laundry service, and kitchen-hand duties.</p>
+            <div class="chips service-tabs" role="group" aria-label="Hotel experience areas">
+              <button class="chip service-tab" type="button" data-service="guest" aria-controls="service-detail" aria-pressed="true">Guest service</button>
+              <button class="chip service-tab" type="button" data-service="food" aria-controls="service-detail" aria-pressed="false">Food preparation</button>
+              <button class="chip service-tab" type="button" data-service="housekeeping" aria-controls="service-detail" aria-pressed="false">Housekeeping</button>
+              <button class="chip service-tab" type="button" data-service="laundry" aria-controls="service-detail" aria-pressed="false">Laundry service</button>
+              <button class="chip service-tab" type="button" data-service="kitchen" aria-controls="service-detail" aria-pressed="false">Kitchen support</button>
+            </div>
+            <div class="service-detail" id="service-detail" aria-live="polite">
+              <h4 id="service-title">Guest service</h4>
+              <p id="service-description">I supported guest-facing hotel service. My reference describes me as respectful, well-mannered, and willing to help.</p>
+              <div class="food-gallery" id="food-gallery" hidden>
+                <h4>Food preparation</h4>
+                <p class="food-gallery-note">Representative food photos to illustrate hospitality service; these are not personal work samples.</p>
+                <div class="food-grid" id="food-grid">
+                  <figure class="food-card">
+                    <a href="assets/food-salad.jpg" target="_blank" rel="noopener"><img src="assets/food-salad.jpg" alt="Fresh salad and vegetables"></a>
+                    <figcaption>Fresh ingredients</figcaption>
+                  </figure>
+                  <figure class="food-card">
+                    <a href="assets/food-breakfast.jpg" target="_blank" rel="noopener"><img src="assets/food-breakfast.jpg" alt="Several plated hotel dishes"></a>
+                    <figcaption>Plated dishes</figcaption>
+                  </figure>
+                  <figure class="food-card">
+                    <a href="assets/food-pizza.jpg" target="_blank" rel="noopener"><img src="assets/food-pizza.jpg" alt="Pizza prepared for service"></a>
+                    <figcaption>Kitchen preparation</figcaption>
+                  </figure>
+                  <figure class="food-card">
+                    <a href="assets/food-platter.jpg" target="_blank" rel="noopener"><img src="assets/food-platter.jpg" alt="Platter prepared for dining service"></a>
+                    <figcaption>Food presentation</figcaption>
+                  </figure>
+                  <figure class="food-card">
+                    <a href="assets/food-salad-greens.jpg" target="_blank" rel="noopener"><img src="assets/food-salad-greens.jpg" alt="Fresh green salad"></a>
+                  </figure>
+                  <figure class="food-card">
+                    <a href="assets/food-grill.jpg" target="_blank" rel="noopener"><img src="assets/food-grill.jpg" alt="Grilled food prepared for service"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-burger.jpg" target="_blank" rel="noopener"><img src="assets/food-burger.jpg" alt="Burger with fresh toppings"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-sushi.jpg" target="_blank" rel="noopener"><img src="assets/food-sushi.jpg" alt="Sushi arranged for dining"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-09.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-09.jpg" alt="Prepared food dish"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-10.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-10.jpg" alt="Prepared food dish"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-11.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-11.jpg" alt="Prepared food dish"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-12.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-12.jpg" alt="Prepared food dish"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-13.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-13.jpg" alt="Prepared food dish"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-14.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-14.jpg" alt="Prepared food dish"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-15.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-15.jpg" alt="Prepared food dish"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-16.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-16.jpg" alt="Prepared food dish"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-17.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-17.jpg" alt="Prepared food dish"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-18.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-18.jpg" alt="Prepared food dish"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-19.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-19.jpg" alt="Prepared food dish"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-20.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-20.jpg" alt="Prepared food dish"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-21.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-21.jpg" alt="Prepared food dish 21"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-22.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-22.jpg" alt="Prepared food dish 22"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-23.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-23.jpg" alt="Prepared food dish 23"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-24.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-24.jpg" alt="Prepared food dish 24"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-25.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-25.jpg" alt="Prepared food dish 25"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-26.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-26.jpg" alt="Prepared food dish 26"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-27.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-27.jpg" alt="Prepared food dish 27"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-28.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-28.jpg" alt="Prepared food dish 28"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-29.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-29.jpg" alt="Prepared food dish 29"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-30.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-30.jpg" alt="Prepared food dish 30"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-31.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-31.jpg" alt="Prepared food dish 31"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-32.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-32.jpg" alt="Prepared food dish 32"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-33.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-33.jpg" alt="Prepared food dish 33"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-34.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-34.jpg" alt="Prepared food dish 34"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-35.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-35.jpg" alt="Prepared food dish 35"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-36.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-36.jpg" alt="Prepared food dish 36"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-37.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-37.jpg" alt="Prepared food dish 37"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-38.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-38.jpg" alt="Prepared food dish 38"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-39.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-39.jpg" alt="Prepared food dish 39"></a>
+                  </figure>
+                  <figure class="food-card" hidden>
+                    <a href="assets/food-gallery-40.jpg" target="_blank" rel="noopener"><img src="assets/food-gallery-40.jpg" alt="Prepared food dish 40"></a>
+                  </figure>
+                </div>
+                <button class="chip food-toggle" id="food-toggle" type="button" aria-controls="food-grid" aria-expanded="false">Show details</button>
+              </div>
+            </div>
+          </div>
+          <div class="work-photo">
+            <img src="assets/yitayew-chef.jpg" alt="Yitayew Tekelaregay wearing a chef uniform">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section white">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">What I bring</div>
+          <h2>Skills &amp; strengths</h2>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card"><h3>Hotel operations</h3><p>Food and beverage service, housekeeping, laundry service, kitchen assistance, and food preparation.</p></article>
+          <article class="skill-card"><h3>Guest &amp; team support</h3><p>Respectful, helpful, and personable, with good communication and interpersonal skills.</p></article>
+          <article class="skill-card"><h3>Work style</h3><p>Energetic, self-motivated, punctual, reliable, organized, and able to work with minimal supervision.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="credentials">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Training &amp; education</div>
+          <h2>Certificates &amp; learning</h2>
+          <p>Training and school details transcribed from the documents provided.</p>
+        </div>
+        <div class="credential-grid">
+          <article class="credential">
+            <a href="assets/vocational-certificate.jpg" target="_blank" rel="noopener">
+              <img src="assets/vocational-certificate.jpg" alt="Vocational skills training certificate">
+            </a>
+            <div class="credential-copy">
+              <h3>Vocational skills training</h3>
+              <p>CHADET · Food preparation and catering, housekeeping, and hotel-service training. The reference letter records 220 hours in food preparation and 180 hours in housekeeping and catering.</p>
+              <a href="assets/vocational-certificate.jpg" target="_blank" rel="noopener">Open certificate scan</a>
+            </div>
+          </article>
+          <article class="credential">
+            <a href="assets/competency-certificate.jpg" target="_blank" rel="noopener">
+              <img src="assets/competency-certificate.jpg" alt="Vocational competency certificate">
+            </a>
+            <div class="credential-copy">
+              <h3>Competency certificate</h3>
+              <p>Vocational and skills training completion document from the Organization for Child Development and Transformation (CHADET).</p>
+              <a href="assets/competency-certificate.jpg" target="_blank" rel="noopener">Open certificate scan</a>
+            </div>
+          </article>
+        </div>
+        <div class="education-row" style="margin-top:20px">
+          <article class="education-card">
+            <h3>Niesnet Berhane High School</h3>
+            <p>Addis Ababa, Ethiopia · 2000–2001 (as listed in the supplied CV)</p>
+          </article>
+          <article class="education-card">
+            <h3>Interests</h3>
+            <p>Music, reading, cooking, and helping people.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <div class="eyebrow">Get in touch</div>
+            <h2>Let’s work together.</h2>
+            <p>For hospitality opportunities, contact Yitayew Tekelaregay by phone.</p>
+          </div>
+          <a class="button" href="tel:0921926296">Call 092 192 6296</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">Yitayew Tekelaregay · Hospitality &amp; Guest Services</div></footer>
+  <script>
+    const serviceDetails = {
+      guest: {
+        title: "Guest service",
+        description: "I supported guest-facing hotel service. My reference describes me as respectful, well-mannered, and willing to help."
+      },
+      food: {
+        title: "Food preparation",
+        description: "I completed vocational training in food preparation and catering, and have hotel food-and-beverage and kitchen-hand experience."
+      },
+      housekeeping: {
+        title: "Housekeeping",
+        description: "I have hotel housekeeping experience; my CHADET training included housekeeping and catering."
+      },
+      laundry: {
+        title: "Laundry service",
+        description: "My CV lists laundry service among my hotel responsibilities."
+      },
+      kitchen: {
+        title: "Kitchen support",
+        description: "I worked as a kitchen hand and received vocational training in food preparation and catering."
+      }
+    };
+    const serviceTabs = document.querySelectorAll(".service-tab");
+    const serviceTitle = document.getElementById("service-title");
+    const serviceDescription = document.getElementById("service-description");
+    const foodGallery = document.getElementById("food-gallery");
+    const foodCards = foodGallery.querySelectorAll(".food-card");
+    const foodToggle = document.getElementById("food-toggle");
+
+    function setFoodDetailsExpanded(expanded) {
+      foodCards.forEach((card, index) => {
+        if (index >= 6) card.hidden = !expanded;
+      });
+      foodToggle.setAttribute("aria-expanded", String(expanded));
+      foodToggle.textContent = expanded ? "Show less" : "Show details";
+    }
+
+    foodToggle.addEventListener("click", () => {
+      setFoodDetailsExpanded(foodToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    serviceTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        const service = serviceDetails[tab.dataset.service];
+        serviceTitle.textContent = service.title;
+        serviceDescription.textContent = service.description;
+        foodGallery.hidden = tab.dataset.service !== "food";
+        if (tab.dataset.service !== "food") setFoodDetailsExpanded(false);
+        serviceTabs.forEach(item => {
+          item.setAttribute("aria-pressed", String(item === tab));
+        });
+      });
+    });
+  </script>
+</body>
+</html>
